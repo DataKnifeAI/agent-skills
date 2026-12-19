@@ -1,28 +1,28 @@
-# Shared Cursor rules
+# Optional `.mdc` adapter
 
-Org-wide Cursor project rules for DataKnifeAI. **Vendor a copy** into each product repo at `.cursor/rules/dataknifeai-common.mdc` and commit it (plus thin project overrides). Day-to-day clones need no install step.
+Org-wide agent defaults live in [`AGENTS.md`](../AGENTS.md) and
+[DataKnifeAI/.github/AGENTS.md](https://github.com/DataKnifeAI/.github/blob/main/AGENTS.md).
 
-Canonical source stays in this repo under `rules/`.
+Do **not** vendor this directory into product repos as the org default.
+Product repos get a short root `AGENTS.md`. Keep a thin `.mdc` only when a
+tool cannot read `AGENTS.md`.
 
 ## Layout
 
 ```text
 rules/
-  dataknifeai-common.mdc    # always-apply org defaults
+  dataknifeai-common.mdc    # pointer, not a second copy of org text
   templates/
     project-override.mdc.example
 ```
 
-## How to use in a product repo
+## If a tool only loads `.mdc`
 
-1. Copy [`dataknifeai-common.mdc`](dataknifeai-common.mdc) into the product repo at `.cursor/rules/dataknifeai-common.mdc` and commit it.
-2. Add project overrides as needed (see below).
-3. When the org baseline changes, refresh by re-copying this canonical file into the product repo.
+1. Copy [`dataknifeai-common.mdc`](dataknifeai-common.mdc) into the product repo at `.cursor/rules/dataknifeai-common.mdc` — it must stay a pointer at `AGENTS.md`.
+2. Add stack-specific constraints in the product `AGENTS.md`, not a forked common rule.
+3. When the org baseline changes, refresh the pointer file only if its text changed.
 
 ## Per-project overrides
 
-1. Keep the vendored `dataknifeai-common.mdc` unmodified in the product repo.
-2. Add `.cursor/rules/<project>.mdc` (copy from `templates/project-override.mdc.example`) for stack-specific guidance.
-3. Use `globs` in frontmatter when a rule should apply only to certain files.
-
-Do not fork the common rule in product repos — refresh the vendored file from this canonical source when the shared baseline changes.
+Prefer product `AGENTS.md`. The example `.mdc` template is leftover for tools
+that still need glob-scoped files.

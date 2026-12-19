@@ -1,20 +1,25 @@
 # DataKnifeAI agent skills
 
-![Shared Cursor/agent skills](docs/assets/agent-skills-hero.jpg)
+![Shared agent skills](docs/assets/agent-skills-hero.jpg)
 
+Shared skills for DataKnifeAI coding agents. Generic instructions live in
+repo-root [`AGENTS.md`](AGENTS.md). Org defaults:
+[DataKnifeAI/.github/AGENTS.md](https://github.com/DataKnifeAI/.github/blob/main/AGENTS.md).
 
-Shared [Cursor agent skills](https://cursor.com/docs/context/skills) and **shared Cursor rules** for DataKnifeAI repositories.
+Do not add vendor-only copies (`CLAUDE.md`, `.cursorrules`, Copilot
+instructions, Cursor rule forks) unless a tool cannot read `AGENTS.md`.
 
 ## Layout
 
 ```text
+AGENTS.md
 skills/
   <skill-name>/
     SKILL.md
     scripts/          # optional
 rules/
-  dataknifeai-common.mdc
-  templates/          # project override examples
+  dataknifeai-common.mdc   # optional adapter for tools that only load .mdc
+  templates/
 ```
 
 ## Adding a skill
@@ -22,15 +27,17 @@ rules/
 1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter (`name`, `description`) and clear instructions.
 2. Open a PR; keep scope to one new skill or one focused change per PR when possible.
 
-## Shared rules
+## Shared defaults
 
-Org-wide agent defaults live in [`rules/dataknifeai-common.mdc`](rules/dataknifeai-common.mdc). **Vendor a copy** into each product repo at `.cursor/rules/dataknifeai-common.mdc` and commit it; add thin project overrides beside it. Normal clones then pick up the rules with no install step — see [`rules/README.md`](rules/README.md).
+Canonical org text is `AGENTS.md` (this repo + org `.github`). Do **not**
+vendor `.cursor/rules/dataknifeai-common.mdc` as the org default. The `.mdc`
+file in `rules/` is an optional pointer for tools that cannot read `AGENTS.md`.
 
-When the org baseline changes, refresh by re-copying the canonical file from this repo into each product repo’s `.cursor/rules/dataknifeai-common.mdc`.
+## Optional install (Cursor / Coder workspaces)
 
-## Install skills (Cursor / Coder workspaces)
-
-Cursor loads **project** skills from `.cursor/skills/<skill-name>/` in the workspace (or **user** skills from `~/.cursor/skills/`).
+Some workspaces load project skills from `.cursor/skills/<skill-name>/`
+(or user skills from `~/.cursor/skills/`). That path is an adapter, not
+the source of truth.
 
 ### Makefile
 
@@ -70,7 +77,7 @@ Use `--clone` with an internal mirror URL if your deployment mirrors this repo. 
 
 ### Manual install
 
-If you prefer not to use the script: clone or submodule this repo, then symlink each `skills/<name>/` directory into `.cursor/skills/<name>/`, or install under `~/.cursor/skills/`. For rules, copy `rules/dataknifeai-common.mdc` into the product repo’s `.cursor/rules/` and commit it.
+If you prefer not to use the script: clone or submodule this repo, then symlink each `skills/<name>/` directory into `.cursor/skills/<name>/`, or install under `~/.cursor/skills/`.
 
 Ensure `glab`, `gh`, `coder`, `kubectl`, and/or `rancher` are on `PATH` in the workspace image when those skills apply; the skills document CLI usage only.
 
