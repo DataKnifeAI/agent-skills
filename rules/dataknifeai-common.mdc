@@ -18,6 +18,13 @@ Org-wide defaults for every DataKnifeAI repository. Project rules in `.cursor/ru
 - Never commit secrets, tokens, or live `secret.yaml` — use `.env.example` / `*.example` templates.
 - Redact tokens and credentials in logs, terminal paste, and agent replies.
 
+## Images
+
+- Do not use Bitnami images. Broadcom locked public Docker Hub pulls; GitLab jobs fail with `runner_configuration_error` on `bitnami/kubectl`.
+- Do not pick Broadcom-owned catalogs as CI or runtime bases (Bitnami, VMware Tanzu application catalogs). They have been locking public pulls.
+- Prefer Docker official library images through Harbor (`harbor.dataknife.net/dockerhub/library/...`). Pull other Docker Hub orgs as `harbor.dataknife.net/dockerhub/<org>/<name>:<tag>`.
+- GitLab kubectl jobs need a shell, `base64`, and `kubectl` in the same image. Pin `harbor.dataknife.net/dockerhub/alpine/k8s:<k8s-minor>` (prd-apps is RKE2 1.36). Do not use `rancher/kubectl` as the job image — it has no `/bin/sh`. Do not pin `:latest` for deploy tooling.
+
 ## Git and changes
 
 - Conventional commits: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`.
