@@ -1,5 +1,27 @@
-# AGENTS
+# Agent instructions
 
-Cursor agent guidance lives in `.cursor/rules/` (org common rule plus any project overrides).
+Shared skills for DataKnifeAI coding agents. The generic entry for every
+product repo is a root `AGENTS.md` — see
+[DataKnifeAI/.github/AGENTS.md](https://github.com/DataKnifeAI/.github/blob/main/AGENTS.md).
 
-Shared Cursor/agent skills and org-wide Cursor rules for DataKnifeAI projects.
+Do not add vendor-only instruction files (`CLAUDE.md`, `.cursorrules`, Copilot
+instruction copies, Cursor rule forks) unless a tool cannot read `AGENTS.md`.
+
+## This repository
+
+Reusable skills (`skills/<name>/SKILL.md`). Prefer adding or extending a skill
+here over a one-off copy in a product repo.
+
+Optional Cursor/Coder install paths (Makefile, `scripts/install-skills.sh`)
+are adapters. They are not the source of truth.
+
+## Defaults
+
+Follow org `AGENTS.md`. Do not add a `rules/` tree or vendor `.mdc` copies.
+
+## Images
+
+- Do not use Bitnami images. Broadcom locked public Docker Hub pulls.
+- Do not pick Broadcom-owned catalogs as CI or runtime bases.
+- Prefer Docker official library images through Harbor (`harbor.dataknife.net/dockerhub/library/...`).
+- GitLab kubectl jobs: pin `harbor.dataknife.net/dockerhub/alpine/k8s:<k8s-minor>`. Do not use `rancher/kubectl` as the job image. Do not pin `:latest` for deploy tooling.
