@@ -17,9 +17,6 @@ skills/
   <skill-name>/
     SKILL.md
     scripts/          # optional
-rules/
-  dataknifeai-common.mdc   # optional adapter for tools that only load .mdc
-  templates/
 ```
 
 ## Adding a skill
@@ -29,9 +26,9 @@ rules/
 
 ## Shared defaults
 
-Canonical org text is `AGENTS.md` (this repo + org `.github`). Do **not**
-vendor `.cursor/rules/dataknifeai-common.mdc` as the org default. The `.mdc`
-file in `rules/` is an optional pointer for tools that cannot read `AGENTS.md`.
+Canonical org text is `AGENTS.md` (this repo + org `.github`). There is no
+`rules/` tree and no vendored `.mdc`. Product repos get a short root
+`AGENTS.md`; stack-specific lines go there.
 
 ## Optional install (Cursor / Coder workspaces)
 

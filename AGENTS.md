@@ -17,9 +17,7 @@ are adapters. They are not the source of truth.
 
 ## Defaults
 
-Follow org `AGENTS.md`. Do not vendor `.cursor/rules/dataknifeai-common.mdc`
-as the org default. If a tool only loads `.mdc` rules, keep a thin pointer at
-the product `AGENTS.md` — do not fork the org text into a vendor file.
+Follow org `AGENTS.md`. Do not add a `rules/` tree or vendor `.mdc` copies.
 
 ## Images
 
