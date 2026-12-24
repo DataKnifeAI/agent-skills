@@ -17,12 +17,33 @@ skills/
   <skill-name>/
     SKILL.md
     scripts/          # optional
+    references/       # optional
 ```
+
+## Skills
+
+CLI wrappers (Cursor/Coder workspaces; document `PATH` usage only):
+
+- `coder-cli`, `gh-cli`, `glab-cli`, `kubectl-cli`, `rancher-cli`
+
+DataKnife Hermes overlays (also used on extra-space Hermes). These are not
+duplicates of the CLI wrappers:
+
+- `github` — org PR/merge (`dkai-sayagaki`, sunobe, `AGENTS.md` only)
+- `dataknife-gitlab` — GitLab Harbor, `dk-raas`, sunobe
+- `sayagaki` — hosted review stamp
+- `dataknife-agent-fleet` — Bolster / extra-space Hermes
+- `dataknife-kubectl-sso` — Authentik → Rancher exec plugin (do not copy kubeconfigs)
+- `freya` — live studio peels
+
+Hermes loads `$HOME/.hermes/skills/<category>/<name>/`. Copy a tree into
+`software-development/<name>/` (or the category the skill already uses). Do not
+copy household skills, Apple/office trees, or credential files.
 
 ## Adding a skill
 
 1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter (`name`, `description`) and clear instructions.
-2. Open a PR; keep scope to one new skill or one focused change per PR when possible.
+2. Open a PR. One focused change is preferred; a related overlay set may land together.
 
 ## Shared defaults
 
@@ -46,7 +67,7 @@ make install              # ./.cursor/skills (symlinks)
 make install-user
 make dry-run
 make list                 # skill directory names
-make validate             # skills + rules
+make validate             # each skills/*/ has SKILL.md
 make clone-install        # optional: CLONE_URL=… CACHE=…
 make clean-project        # rm -rf ./.cursor/skills
 ```
@@ -76,7 +97,7 @@ Use `--clone` with an internal mirror URL if your deployment mirrors this repo. 
 
 If you prefer not to use the script: clone or submodule this repo, then symlink each `skills/<name>/` directory into `.cursor/skills/<name>/`, or install under `~/.cursor/skills/`.
 
-Ensure `glab`, `gh`, `coder`, `kubectl`, and/or `rancher` are on `PATH` in the workspace image when those skills apply; the skills document CLI usage only.
+Ensure `glab`, `gh`, `coder`, `kubectl`, and/or `rancher` are on `PATH` in the workspace image when those skills apply; the CLI wrappers document usage only. The Hermes overlays assume those CLIs plus org SSO (Authentik / Rancher / GitLab).
 
 ## License
 
