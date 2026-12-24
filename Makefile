@@ -16,7 +16,7 @@ CACHE ?= $(HOME)/.cache/agent-skills
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install install-user install-copy dry-run list validate clone-install clean-project
+.PHONY: help install install-user install-copy dry-run list validate test clone-install clean-project
 
 help: ## Show this help
 	@echo "Targets (see also: $(INSTALL_SCRIPT) --help)"
@@ -43,6 +43,9 @@ validate: ## Ensure each skills/*/ has a SKILL.md
 	count=$$(find "$(SKILLS_DIR)" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d '[:space:]'); \
 	if [ "$$count" -eq 0 ]; then echo "error: no skill directories under $(SKILLS_DIR)" >&2; exit 1; fi; \
 	echo "OK: all skills under $(SKILLS_DIR) have SKILL.md"
+
+test: ## Unittest skill trees (frontmatter, no workstation paths, parse)
+	python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 clone-install: ## Shallow-clone CLONE_URL into CACHE, then install skills to ./.cursor/skills
 	@"$(INSTALL_SCRIPT)" --clone "$(CLONE_URL)" --cache "$(CACHE)" $(INSTALL_FLAGS)

@@ -15,6 +15,9 @@ here over a one-off copy in a product repo.
 Optional Cursor/Coder install paths (Makefile, `scripts/install-skills.sh`)
 are adapters. They are not the source of truth.
 
+GitHub CI: sunobe `yaml.yml` + `python.yml` (stdlib unittest, `make validate`).
+Sayagaki waits on `yaml / lint, python / test`. No GitLab Harbor.
+
 ## Defaults
 
 Follow org `AGENTS.md`. Do not add a `rules/` tree or vendor `.mdc` copies.

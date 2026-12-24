@@ -68,6 +68,7 @@ make install-user
 make dry-run
 make list                 # skill directory names
 make validate             # each skills/*/ has SKILL.md
+make test                 # unittest skill trees (CI gate)
 make clone-install        # optional: CLONE_URL=… CACHE=…
 make clean-project        # rm -rf ./.cursor/skills
 ```
