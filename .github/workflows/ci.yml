@@ -1,0 +1,24 @@
+---
+# Lint workflow YAML and unittest skill trees. No Harbor image; GitLab
+# publish.yml does not apply.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  yaml:
+    uses: DataKnifeAI/sunobe/.github/workflows/yaml.yml@main
+
+  python:
+    uses: DataKnifeAI/sunobe/.github/workflows/python.yml@main
+    with:
+      python_version: "3.13"
+      lint: false
+      install: ":"
+      test_command: python3 -m unittest discover -s tests -p 'test_*.py' -v
